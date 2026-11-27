@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase Admin — Produits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-page" data-page="products">
+
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      </span>
+      <span>ShopEase</span>
+      <span class="sidebar__badge">Admin</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Navigation admin">
+      <a href="dashboard.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Tableau de bord
+      </a>
+      <a href="products.html" class="sidebar__link is-active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        Produits
+      </a>
+      <a href="orders.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6l2 4h4v16H3V6h4z"/><path d="M9 12h6M9 16h4"/></svg>
+        Commandes
+      </a>
+      <a href="customers.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 21a7 7 0 0 1 14 0"/><circle cx="18" cy="9" r="2.5"/><path d="M14 21a5 5 0 0 1 8 0"/></svg>
+        Clients
+      </a>
+    </nav>
+    <div class="sidebar__foot">
+      <a href="../index.html" class="sidebar__link sidebar__link--ghost" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>
+        Voir la boutique
+      </a>
+      <button class="sidebar__link sidebar__link--ghost" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+        Déconnexion
+      </button>
+    </div>
+  </aside>
+
+  <header class="topbar-admin">
+    <button class="topbar-admin__menu" id="sidebarToggle" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <span class="topbar-admin__title">Produits</span>
+    <span class="topbar-admin__avatar">AD</span>
+  </header>
+
+  <main class="main">
+    <div class="main__head">
+      <div>
+        <h1 class="main__title">Produits</h1>
+        <p class="main__subtitle">Gérez votre catalogue et vos stocks.</p>
+      </div>
+      <div class="main__actions">
+        <button class="btn-admin btn-admin--primary" id="addProductBtn">Nouveau produit</button>
+      </div>
+    </div>
+
+    <div class="filters-admin">
+      <div class="search-admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="searchProducts" placeholder="Rechercher un produit..." />
+      </div>
+      <select id="filterCategory" class="select-admin">
+        <option value="all">Toutes les catégories</option>
+        <option>Audio</option>
+        <option>Accessoires</option>
+        <option>Vêtements</option>
+        <option>Maison</option>
+      </select>
+      <select id="filterStock" class="select-admin">
+        <option value="all">Tous les stocks</option>
+        <option value="low">Stock faible (&lt;10)</option>
+        <option value="out">Rupture</option>
+      </select>
+      <p class="filters-admin__count" id="productsCount"></p>
+    </div>
+
+    <div class="panel">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Catégorie</th>
+              <th>Prix</th>
+              <th>Stock</th>
+              <th>Statut</th>
+              <th class="table__actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL produit -->
+  <div class="modal-admin" id="productModal" hidden>
+    <div class="modal-admin__card">
+      <header class="modal-admin__head">
+        <h2 class="modal-admin__title" id="modalTitle">Nouveau produit</h2>
+        <button class="modal-admin__close" id="closeModal" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <form class="form-admin" id="productForm">
+        <input type="hidden" id="productId" />
+        <div class="form-admin__row">
+          <label class="form-admin__label">Nom<input name="name" required placeholder="Casque sans fil Pro" /></label>
+          <label class="form-admin__label">Catégorie
+            <select name="category" required>
+              <option>Audio</option>
+              <option>Accessoires</option>
+              <option>Vêtements</option>
+              <option>Maison</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-admin__row">
+          <label class="form-admin__label">Prix (€)<input name="price" type="number" step="0.01" min="0" required placeholder="149.99" /></label>
+          <label class="form-admin__label">Ancien prix (€)<input name="oldPrice" type="number" step="0.01" min="0" placeholder="199.99" /></label>
+        </div>
+        <div class="form-admin__row">
+          <label class="form-admin__label">Stock<input name="stock" type="number" min="0" required placeholder="12" /></label>
+          <label class="form-admin__label">Note (0–5)<input name="rating" type="number" step="0.1" min="0" max="5" placeholder="4.5" /></label>
+        </div>
+        <label class="form-admin__label">Description<textarea name="desc" rows="3" placeholder="Description du produit..."></textarea></label>
+        <div class="form-admin__actions">
+          <button type="button" class="btn-admin btn-admin--ghost" id="cancelModal">Annuler</button>
+          <button type="submit" class="btn-admin btn-admin--primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay-admin" id="overlayAdmin"></div>
+
+  <script type="module" src="../js/admin-app.js"></script>
+</body>
+</html>

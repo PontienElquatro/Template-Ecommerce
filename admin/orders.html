@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase Admin — Commandes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="admin-page" data-page="orders">
+
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      </span>
+      <span>ShopEase</span>
+      <span class="sidebar__badge">Admin</span>
+    </div>
+    <nav class="sidebar__nav" aria-label="Navigation admin">
+      <a href="dashboard.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Tableau de bord
+      </a>
+      <a href="products.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        Produits
+      </a>
+      <a href="orders.html" class="sidebar__link is-active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6l2 4h4v16H3V6h4z"/><path d="M9 12h6M9 16h4"/></svg>
+        Commandes
+      </a>
+      <a href="customers.html" class="sidebar__link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 21a7 7 0 0 1 14 0"/><circle cx="18" cy="9" r="2.5"/><path d="M14 21a5 5 0 0 1 8 0"/></svg>
+        Clients
+      </a>
+    </nav>
+    <div class="sidebar__foot">
+      <a href="../index.html" class="sidebar__link sidebar__link--ghost" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>
+        Voir la boutique
+      </a>
+      <button class="sidebar__link sidebar__link--ghost" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+        Déconnexion
+      </button>
+    </div>
+  </aside>
+
+  <header class="topbar-admin">
+    <button class="topbar-admin__menu" id="sidebarToggle" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <span class="topbar-admin__title">Commandes</span>
+    <span class="topbar-admin__avatar">AD</span>
+  </header>
+
+  <main class="main">
+    <div class="main__head">
+      <div>
+        <h1 class="main__title">Commandes</h1>
+        <p class="main__subtitle">Suivez et gérez les commandes clients.</p>
+      </div>
+    </div>
+
+    <div class="tabs-admin" id="orderTabs">
+      <button class="tab-admin is-active" data-status="all">Toutes</button>
+      <button class="tab-admin" data-status="pending">En attente</button>
+      <button class="tab-admin" data-status="shipped">Expédiées</button>
+      <button class="tab-admin" data-status="delivered">Livrées</button>
+      <button class="tab-admin" data-status="cancelled">Annulées</button>
+    </div>
+
+    <div class="panel">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Commande</th>
+              <th>Client</th>
+              <th>Date</th>
+              <th>Articles</th>
+              <th>Montant</th>
+              <th>Statut</th>
+              <th class="table__actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="overlay-admin" id="overlayAdmin"></div>
+
+  <script type="module" src="../js/admin-app.js"></script>
+</body>
+</html>

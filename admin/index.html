@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase Admin — Connexion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth">
+    <div class="auth__panel">
+      <div class="auth__brand">
+        <span class="auth__logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18M16 10a4 4 0 0 1-8 0" />
+          </svg>
+        </span>
+        ShopEase
+      </div>
+
+      <h1 class="auth__title">Connexion administrateur</h1>
+      <p class="auth__subtitle">Accédez au tableau de bord de votre boutique.</p>
+
+      <form class="auth__form" id="loginForm">
+        <label class="auth__label">
+          Adresse email
+          <input type="email" id="email" required placeholder="admin@shopease.fr" autocomplete="username" />
+        </label>
+        <label class="auth__label">
+          Mot de passe
+          <input type="password" id="password" required placeholder="••••••••" autocomplete="current-password" />
+        </label>
+        <label class="auth__checkbox">
+          <input type="checkbox" id="remember" /> Se souvenir de moi
+        </label>
+        <button type="submit" class="auth__submit">Se connecter</button>
+        <p class="auth__error" id="authError" hidden></p>
+      </form>
+
+      <p class="auth__hint">Démo : <code>admin@shopease.fr</code> / <code>admin123</code></p>
+    </div>
+
+    <aside class="auth__aside">
+      <div class="auth__aside-content">
+        <p class="auth__kicker">Tableau de bord</p>
+        <h2 class="auth__aside-title">Pilotez votre boutique en un coup d'œil.</h2>
+        <p class="auth__aside-desc">Suivi des commandes, gestion des produits, analyse des ventes et bien plus.</p>
+      </div>
+      <div class="auth__orb auth__orb--1" aria-hidden="true"></div>
+      <div class="auth__orb auth__orb--2" aria-hidden="true"></div>
+      <div class="auth__orb auth__orb--3" aria-hidden="true"></div>
+    </aside>
+  </div>
+
+  <script type="module">
+    import { login } from "../js/admin-auth.js";
+
+    const form = document.getElementById("loginForm");
+    const errorEl = document.getElementById("authError");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.hidden = true;
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const ok = await login(email, password);
+      if (ok) {
+        window.location.href = "dashboard.html";
+      } else {
+        errorEl.textContent = "Identifiants incorrects.";
+        errorEl.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

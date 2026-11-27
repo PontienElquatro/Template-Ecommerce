@@ -1,0 +1,33 @@
+export const PRODUCTS = [
+  { id: 1,  name: "Casque sans fil Pro",       category: "Audio",       price: 149.99, oldPrice: 199.99, rating: 4.5, reviews: 234, img: "https://picsum.photos/seed/headphones1/400/400", badge: "promo", stock: 12,
+    desc: "Casque Bluetooth à réduction de bruit active. Autonomie 30 heures, coussinets à mémoire de forme, micro intégré pour les appels. Connectivité multipoint." },
+  { id: 2,  name: "Écouteurs Air Pulse",        category: "Audio",       price: 89.99,  rating: 4.2, reviews: 187, img: "https://picsum.photos/seed/earbuds1/400/400", stock: 34,
+    desc: "Écouteurs sans fil true wireless avec boîtier de charge. Son immersif, résistants aux éclaboussures (IPX4), commandes tactiles." },
+  { id: 3,  name: "Enceinte Bluetooth Mini",    category: "Audio",       price: 59.99,  oldPrice: 79.99, rating: 4.0, reviews: 95, img: "https://picsum.photos/seed/speaker1/400/400", badge: "promo", stock: 8,
+    desc: "Enceinte portable compacte, 12 heures d'autonomie, son à 360 degrés. Idéale pour vos déplacements et sorties en plein air." },
+  { id: 4,  name: "Montre connectée Fit",       category: "Accessoires", price: 129.99, rating: 4.6, reviews: 412, img: "https://picsum.photos/seed/watch1/400/400", badge: "best", stock: 20,
+    desc: "Suivi cardio, sommeil, GPS intégré, écran AMOLED. Compatible iOS et Android. Étanche 5 ATM." },
+  { id: 5,  name: "Sac à dos Urban",            category: "Accessoires", price: 69.99,  rating: 4.3, reviews: 156, img: "https://picsum.photos/seed/backpack1/400/400", stock: 25,
+    desc: "Sac à dos 20 litres imperméable avec compartiment pour ordinateur 15 pouces. Design sobre et résistant pour le quotidien." },
+  { id: 6,  name: "Lunettes de soleil Aviator", category: "Accessoires", price: 45.00,  rating: 4.1, reviews: 88, img: "https://picsum.photos/seed/sunglasses1/400/400", stock: 42,
+    desc: "Monture métal légère, verres polarisés UV400. Étui rigide et chiffon microfibre inclus." },
+  { id: 7,  name: "T-shirt Premium Coton",      category: "Vêtements",   price: 29.99,  rating: 4.4, reviews: 203, img: "https://picsum.photos/seed/tshirt1/400/400", stock: 60,
+    desc: "100 pour cent coton biologique, coupe unisexe décontractée. Disponible en plusieurs tailles et coloris." },
+  { id: 8,  name: "Sneakers Runner",            category: "Vêtements",   price: 99.99,  oldPrice: 129.99, rating: 4.7, reviews: 521, img: "https://picsum.photos/seed/sneakers1/400/400", badge: "promo", stock: 5,
+    desc: "Chaussures de running légères, semelle amortissante, mesh respirant. Pour tous les terrains." },
+  { id: 9,  name: "Veste imperméable",          category: "Vêtements",   price: 119.00, rating: 4.2, reviews: 74, img: "https://picsum.photos/seed/jacket1/400/400", badge: "new", stock: 15,
+    desc: "Veste coupe-vent et imperméable, capuche ajustable, coutures étanches. Parfaite en toutes saisons." },
+  { id: 10, name: "Lampe de bureau LED",        category: "Maison",      price: 39.99,  rating: 4.5, reviews: 132, img: "https://picsum.photos/seed/lamp1/400/400", stock: 30,
+    desc: "Lampe LED à intensité variable, port USB de charge, bras articulé. Éclairage sans scintillement." },
+  { id: 11, name: "Coussin déco velours",       category: "Maison",      price: 24.99,  rating: 4.0, reviews: 67, img: "https://picsum.photos/seed/cushion1/400/400", stock: 50,
+    desc: "Coussin 45 par 45 centimètres en velours doux, housse déhoussable et lavable. Plusieurs coloris disponibles." },
+  { id: 12, name: "Mug céramique",              category: "Maison",      price: 14.99,  rating: 4.3, reviews: 245, img: "https://picsum.photos/seed/mug1/400/400", badge: "new", stock: 80,
+    desc: "Mug 350 millilitres en céramique émaillée, passe au micro-ondes et au lave-vaisselle." },
+];
+
+export const CONFIG = {
+  SHIPPING_FEE: 4.99,
+  FREE_SHIPPING_THRESHOLD: 50,
+  STORAGE_CART: "shopease_cart_v5",
+  STORAGE_WISH: "shopease_wish_v5",
+};
